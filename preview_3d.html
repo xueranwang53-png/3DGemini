@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>雪媚娘小猫 · 3D 互动展示</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 50% 35%, #f5efff 0%, #dcd2f4 55%, #b8aad9 100%);
+      color: #463766;
+    }
+    model-viewer {
+      width: 100%; height: 100%;
+      --poster-color: transparent;
+      background: transparent;
+    }
+    .badge {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      padding: 8px 18px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px rgba(84, 62, 130, 0.16);
+      font-size: 14px; font-weight: 600; letter-spacing: 0.4px;
+      pointer-events: none; white-space: nowrap;
+    }
+    .hint {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      padding: 8px 16px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(10px);
+      font-size: 12px; color: #5b4980;
+      box-shadow: 0 4px 16px rgba(84, 62, 130, 0.12);
+      white-space: nowrap;
+    }
+    .ar-btn {
+      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
+      padding: 10px 20px; border: none; border-radius: 999px;
+      background: linear-gradient(135deg, #8b7bf5 0%, #e58ee8 100%);
+      color: #fff; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(139, 123, 245, 0.35);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="badge">🐾 雪媚娘小猫 · 3D 互动手办</div>
+  <model-viewer
+    src="./chibi_cat_mobile.glb"
+    ios-src="./chibi_cat_ar.usdz"
+    alt="雪媚娘 Q 版小猫 3D 模型"
+    camera-controls
+    touch-action="pan-y"
+    auto-rotate
+    auto-rotate-delay="1500"
+    rotation-per-second="18deg"
+    shadow-intensity="0.8"
+    shadow-softness="0.9"
+    exposure="1.05"
+    camera-orbit="0deg 78deg 4.2m"
+    camera-target="0m 1.0m 0m"
+    min-camera-orbit="auto auto 1.4m"
+    max-camera-orbit="auto auto 8m"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+  >
+    <button slot="ar-button" class="ar-btn">📱 摆在桌子上看（AR）</button>
+  </model-viewer>
+  <div class="hint">单指拖动 360° 旋转 · 双指捏合放大看细节</div>
+</body>
+</html>
